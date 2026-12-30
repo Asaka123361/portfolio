@@ -6947,6 +6947,7 @@ const go=(id,cap,klass='accion')=>`<button class="${klass}" data-ir="${id}">${ca
 const external=(url,cap,klass='accion')=>`<a class="${klass}" rel="noopener noreferrer" target="_blank" href="${escapeTxt(url)}">${cap} ↗</a>`;
 const $visor=$('visor'),box=$('interior'),hoja=$('hoja'),titulo=$('titulo'),pasos=$('pasos');
 const cvOriginal=$('cv').getAttribute('href');
+const webDemosURL='https://asaka123361.github.io/portfolio/web/';
 let route='inicio',lastHome,scrollYLista=0,group=0,cleanup=null,clipHalt=false,tool=0,menu=null,toastTimer;
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let autoClips=!reduce.matches;
@@ -7461,8 +7462,9 @@ function exportProject(){
  const a=document.createElement('a');a.href=blob;a.download='Eduardo-Reyes-'+page.id+'.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(blob),25000);
 }
 function contacto(){
- return `<h3>${tr('Hablemos de tu juego','Let’s talk about your game')}</h3>
- <p>${tr('Me interesa programar mecánicas de juego con Unity y C#. Trabajo desde la Ciudad de México y prefiero colaborar en remoto.','I’m interested in building gameplay mechanics in Unity and C#. I’m based in Mexico City and prefer remote collaboration.')}</p>
+ return `<h3>${tr('Hablemos de tu proyecto','Let’s talk about your project')}</h3>
+ <p>${tr('Programo mecánicas, menús y sistemas de puntuación en Unity y C#. También desarrollo páginas web para negocios y juegos independientes. Trabajo desde la Ciudad de México y prefiero colaborar en remoto.','I build mechanics, menus and scoring systems in Unity and C#. I also create websites for small businesses and indie games. I’m based in Mexico City and prefer remote collaboration.')}</p>
+ <div class="acciones">${external(webDemosURL,ico('dev')+' '+tr('Ver servicios y demos web','Web services and demos'))}</div>
  <form id="consulta" class="contactform">
  <label>${tr('Tu nombre','Your name')}<input type="text" name="nombre" autocomplete="name" maxlength="80" required></label>
  <label>${tr('Tu correo','Your email')}<input type="email" name="correo" autocomplete="email" maxlength="160" required></label>
@@ -8539,7 +8541,7 @@ function recruiter4(){
      </div>
     </section>
     <nav class="r4Reach" aria-label="${tr('Perfiles y opciones','Profiles and options')}">
-      ${outside($('git').href,ico('git')+' GitHub')}${outside($('in').href,ico('linkedin')+' LinkedIn')}${outside('https://rina21.itch.io/','itch.io')}
+      ${outside($('git').href,ico('git')+' GitHub')}${outside($('in').href,ico('linkedin')+' LinkedIn')}${outside('https://rina21.itch.io/','itch.io')}${outside(webDemosURL,tr('Demos web','Web demos'))}
       ${action('cvShare',ico('share')+' '+tr('Compartir perfil','Share profile'),'r4Link r4Share')}
       <button type="button" class="r4Language" data-accion="r4language" lang="${active?'en':'es'}">${tr('English','Español')}</button>
     </nav>
@@ -8837,6 +8839,7 @@ function lista(){
    </div>
   </div>
   <div class="shelf4"><span>${String(rows.length).padStart(2,'0')} / ${all.length}</span>${libraryQuick()}</div>
+  <div class="acciones">${external(webDemosURL,ico('dev')+' '+tr('Demos web para negocios','Website demos for businesses'))}</div>
   <div class="catalogo">${cards}</div></div>`;
 }
 actions.switch4=()=>{
@@ -10337,6 +10340,7 @@ function more5(){
  ${action('tour5',entry('play',tr('Conóceme en 60 s','Meet me in 60s')))}
  ${go('contacto',entry('mail',names()[3]))}
  <a class="accion" href="${$('cv').getAttribute('href')}" target="_blank" rel="noopener noreferrer">${entry('bajar',tr('Ver CV','View résumé'))}</a>
+ ${external(webDemosURL,entry('dev',tr('Servicios web','Web services')))}
  ${action('book',entry('book',tr('Trayectoria','Timeline')))}${go('sobre-mi',entry('spark',names()[1]))}${go('herramientas',entry('dev',names()[2]))}
  ${external($('git').getAttribute('href'),entry('git','GitHub'))}${external($('in').getAttribute('href'),entry('linkedin','LinkedIn'))}
  ${action('atelier6',entry('spark',tr('Mi locker','My locker')))}${action('reel6',entry('play',tr('Reel de 30 s','30s reel')))}
